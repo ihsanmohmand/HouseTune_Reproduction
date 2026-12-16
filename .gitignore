@@ -1,0 +1,28 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+
+# Virtual environments
+.venv/
+venv/
+
+# Dataset
+data/rplan/
+
+# Processed data
+data/processed/
+
+# Model outputs
+outputs/descriptions/
+outputs/layouts/
+outputs/generated/
+outputs/checkpoints/
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
