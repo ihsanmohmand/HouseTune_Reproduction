@@ -78,46 +78,47 @@ def description_to_json(description):
     return response.choices[0].message.content
 
 
-# Find all descriptions
-description_files = sorted(
-    DESCRIPTION_DIR.glob("*.txt"),
-    key=lambda path: int(path.stem)
-)
+# Run batch processing only when this file is executed directly
+if __name__ == "__main__":
 
-print("Descriptions found:", len(description_files))
+    # Find all descriptions
+    description_files = sorted(
+        DESCRIPTION_DIR.glob("*.txt"),
+        key=lambda path: int(path.stem)
+    )
 
+    print("Descriptions found:", len(description_files))
 
-# Convert each description into JSON
-for description_path in description_files:
+    # Convert each description into JSON
+    for description_path in description_files:
 
-    output_path = LAYOUT_DIR / f"{description_path.stem}.json"
+        output_path = LAYOUT_DIR / f"{description_path.stem}.json"
 
-    # Skip existing JSON files
-    if output_path.exists():
-        print(f"Skipping {description_path.name}: JSON already exists")
-        continue
+        # Skip existing JSON files
+        if output_path.exists():
+            print(f"Skipping {description_path.name}: JSON already exists")
+            continue
 
-    try:
-        print(f"\nProcessing: {description_path.name}")
+        try:
+            print(f"\nProcessing: {description_path.name}")
 
-        # Read description
-        with open(description_path, "r", encoding="utf-8") as file:
-            description = file.read()
+            # Read description
+            with open(description_path, "r", encoding="utf-8") as file:
+                description = file.read()
 
-        # Generate JSON
-        result = description_to_json(description)
+            # Generate JSON
+            result = description_to_json(description)
 
-        # Validate JSON syntax
-        layout_data = json.loads(result)
+            # Validate JSON syntax
+            layout_data = json.loads(result)
 
-        # Save JSON
-        with open(output_path, "w", encoding="utf-8") as file:
-            json.dump(layout_data, file, indent=4)
+            # Save JSON
+            with open(output_path, "w", encoding="utf-8") as file:
+                json.dump(layout_data, file, indent=4)
 
-        print(f"JSON saved: {output_path.name}")
+            print(f"JSON saved: {output_path.name}")
 
-    except Exception as error:
-        print(f"Error processing {description_path.name}: {error}")
+        except Exception as error:
+            print(f"Error processing {description_path.name}: {error}")
 
-
-print("\nJSON generation finished!")
+    print("\nJSON generation finished!")
